@@ -29,12 +29,16 @@ function revealWebsite() {
 
 // START MUSIC
 async function startMusic() {
+  // Reveal the website immediately
+  revealWebsite();
+
+  // Try to play the music separately
   try {
     await song.play();
-    revealWebsite();
     musicBtn.textContent = "Ⅱ Pause Christmas Music";
   } catch (error) {
-    alert("The music could not play. Please check your MP3 file.");
+    console.log("Music playback failed:", error);
+    musicBtn.textContent = "♫ Play Christmas Music";
   }
 }
 
