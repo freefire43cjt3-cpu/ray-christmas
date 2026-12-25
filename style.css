@@ -1,0 +1,477 @@
+:root {
+  --gold: #f0d08b;
+  --cream: #fff8e9;
+  --muted: #c5d4cf;
+  --dark: #071a20;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 25%, #205344, transparent 55%),
+    linear-gradient(145deg, #06141c, #10362e, #071820);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s ease;
+}
+
+/* BACKGROUND */
+
+.glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  background: rgba(230, 185, 102, .12);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .75;
+  text-shadow: 0 0 10px white;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(40px, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* WELCOME SCREEN */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, #17483d, transparent 65%),
+    #06151d;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  max-width: 550px;
+  animation: appear 1.2s ease both;
+}
+
+.welcome-tree {
+  font-size: 100px;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(240,208,139,.4));
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.welcome h1 {
+  margin: 20px 0;
+  font: 500 clamp(55px, 10vw, 85px)/.95 'Cormorant Garamond', serif;
+  color: var(--gold);
+}
+
+.welcome-text {
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.welcome button {
+  padding: 16px 30px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #f6dfa9, #d2a65c);
+  color: #10251e;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 35px rgba(240,208,139,.2);
+}
+
+.welcome button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(240,208,139,.35);
+}
+
+.welcome small {
+  display: block;
+  margin-top: 22px;
+  color: #a8bdb5;
+  font-size: 11px;
+}
+
+/* HEADER */
+
+.navbar {
+  width: min(1100px, 90%);
+  margin: auto;
+  padding: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.edition {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* MAIN */
+
+.main {
+  width: min(760px, 100%);
+  margin: auto;
+  padding: 55px 22px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.main.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tree-area {
+  height: 245px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tree-light {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: rgba(240,208,139,.15);
+  filter: blur(45px);
+  animation: pulse 3s ease-in-out infinite alternate;
+}
+
+.tree {
+  position: relative;
+  z-index: 1;
+  font-size: 125px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(240,208,139,.35));
+}
+
+.star {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  color: var(--gold);
+  font-size: 26px;
+  animation: twinkle 2s infinite alternate;
+}
+
+.tree-area p {
+  margin-top: 10px;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes pulse {
+  from { opacity: .4; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes twinkle {
+  from { opacity: .4; text-shadow: 0 0 5px var(--gold); }
+  to { opacity: 1; text-shadow: 0 0 25px white; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADING */
+
+.small-title {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 5px;
+}
+
+.heading h2 {
+  margin: 18px 0;
+  font: 500 clamp(58px, 10vw, 95px)/.95 'Cormorant Garamond', serif;
+  letter-spacing: -2px;
+  background: linear-gradient(110deg, #fff2d1, #d7ad69, #fff9e9);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+.description {
+  max-width: 510px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* BLESSING */
+
+.divider {
+  margin: 45px auto;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  color: var(--gold);
+  position: relative;
+  font-size: 15px;
+}
+
+.divider::after {
+  content: "✦";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10362e;
+  padding: 0 12px;
+}
+
+.section-label {
+  margin-bottom: 25px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.blessing h3 {
+  max-width: 620px;
+  margin: auto;
+  font: 400 clamp(27px, 5vw, 39px)/1.4 'Cormorant Garamond', serif;
+  color: #fff0d3;
+}
+
+.bible {
+  margin-top: 25px;
+  font: italic 22px 'Cormorant Garamond', serif;
+  color: var(--gold-light, #fff0d3);
+}
+
+.reference {
+  display: block;
+  margin-top: 9px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+/* QUOTE */
+
+.quote {
+  max-width: 540px;
+  margin: 50px auto 0;
+  padding: 30px;
+  border: 1px solid rgba(240,208,139,.2);
+  border-radius: 20px;
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(12px);
+}
+
+.quote span {
+  font: 55px 'Cormorant Garamond', serif;
+  color: var(--gold);
+}
+
+.quote p {
+  font: italic 22px/1.6 'Cormorant Garamond', serif;
+  color: #d9e5df;
+}
+
+/* BUTTONS */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.music-btn,
+.share-btn {
+  padding: 15px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.music-btn {
+  background: linear-gradient(135deg, #f6dfa9, #d2a65c);
+  color: #10251e;
+}
+
+.share-btn {
+  background: transparent;
+  color: var(--gold);
+}
+
+.buttons button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(240,208,139,.2);
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 70px;
+}
+
+.footer-line {
+  width: 90px;
+  height: 1px;
+  margin: auto auto 25px;
+  background: var(--gold);
+}
+
+footer p {
+  color: #a8bdb5;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+footer h4 {
+  margin: 12px 0 5px;
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+footer span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+footer .copyright {
+  margin-top: 25px;
+  opacity: .6;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 23px 0;
+  }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .edition {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .main {
+    padding-top: 40px;
+  }
+
+  .tree-area {
+    height: 215px;
+  }
+
+  .tree {
+    font-size: 110px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .quote {
+    padding: 25px 18px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+} 
